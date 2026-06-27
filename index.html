@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Annabella&#39;s Personal Website</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!-- FONTS & ICONS -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- CREATIVE BACKGROUND -->
+<div class="bg-particles">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="orb orb-5"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+</div>
+
+<!-- THEME TOGGLE BUTTON -->
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+  <i class="fas fa-sun"></i>
+</button>
+
+<!-- LANGUAGE TOGGLE BUTTON -->
+<button class="lang-toggle" id="langToggle" onclick="toggleLanguage()">
+  <i class="fas fa-globe"></i>
+  <span id="langLabel">EN</span>
+</button>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">
+    <span class="logo-icon">✦</span> <span id="logoName">CHAU I MAN</span><span>.</span>
+  </div>
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" class="active" data-page="about"><i class="fas fa-user-astronaut"></i> <span class="nav-about">About</span></a></li>
+    <li><a href="#" data-page="certificates"><i class="fas fa-award"></i> <span class="nav-certs">Certs</span></a></li>
+    <li><a href="#" data-page="works"><i class="fas fa-folder-open"></i> <span class="nav-works">My Works</span></a></li>
+    <li><a href="#" data-page="findme"><i class="fas fa-paper-plane"></i> <span class="nav-findme">Find Me</span></a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- ========== ABOUT ME PAGE ========== -->
+  <section id="page-about" class="page active">
+    <div class="hero-section">
+      <div class="hero-content">
+        <div class="hero-badge" id="heroBadge">✦ OPEN TO OPPORTUNITIES</div>
+        <h1 class="page-title"><span id="heroName">CHAU I MAN</span></h1>
+        <div class="subtitle" id="heroSubtitle">F5 Student · Athlete · Future PE Teacher · Video Editor</div>
+        <p class="hero-desc" id="heroDesc">"From the pool to the classroom — inspiring others through sports, education, and creativity."</p>
+        <div class="hero-stats">
+          <div class="stat"><span id="statYears">5+</span><label id="statYearsLabel">Years Swimming</label></div>
+          <div class="stat"><span id="statMedals">30+</span><label id="statMedalsLabel">Medals Won</label></div>
+          <div class="stat"><span id="statGrad">2027</span><label id="statGradLabel">Graduation</label></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="profile-photo">
+          <img src="https://i.postimg.cc/Tw9ghFnc/Myself.jpg" alt="CHAU I MAN">
+        </div>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <!-- LEFT COLUMN -->
+      <div class="about-left">
+        <div class="card glass">
+          <div class="card-header">
+            <i class="fas fa-user-astronaut" style="color:#00f0ff;"></i>
+            <h2 id="whoTitle">Who I Am</h2>
+          </div>
+          <div class="who-i-am">
+            <p class="card-text" id="whoText1">
+              I'm <strong>CHAU I MAN</strong>, an <strong>F5 student</strong> in the <strong>science class</strong> at <strong>St. Joseph Diocesan College (The Fifth School)</strong> in Macau, graduating in July 2027.
+            </p>
+
+            <div class="passion-highlight">
+              <div class="passion-icon">🏊</div>
+              <div>
+                <h4 id="passionTitle1">Athlete & Future PE Teacher</h4>
+                <p id="passionDesc1">I'm deeply passionate about sports — swimming has been a central part of my life for over 5 years, earning me <strong>30+ medals</strong> in competitive events. My dream is to become a <strong>Physical Education teacher</strong>, where I can inspire younger generations to discover the joy of movement, teamwork, and a healthy lifestyle.</p>
+              </div>
+            </div>
+
+            <div class="passion-highlight">
+              <div class="passion-icon">🎬</div>
+              <div>
+                <h4 id="passionTitle2">Self-Taught Video Editor</h4>
+                <p id="passionDesc2">Beyond sports, I'm equally passionate about video editing. I started self-learning editing in <strong>primary school</strong>, and it's become a creative outlet where I bring stories to life through visuals. I'm proficient in <strong>Adobe Premiere Pro</strong> and <strong>Photoshop</strong>, skills I've developed through years of practice and curiosity.</p>
+              </div>
+            </div>
+
+            <p class="card-text" id="whoText2">
+              I believe in <strong>continuous learning</strong> — whether it's mastering new software, improving my swimming technique, or exploring the wonders of science. My goal is to blend my love for sports, creativity, and education into a meaningful career that makes a positive impact.
+            </p>
+
+            <div class="tag-group">
+              <span class="tag" id="tag1"><i class="fas fa-school"></i> St. Joseph Diocesan</span>
+              <span class="tag" id="tag2"><i class="fas fa-calendar"></i> Class of 2027</span>
+              <span class="tag" id="tag3"><i class="fas fa-map-pin"></i> Macau</span>
+              <span class="tag" id="tag4"><i class="fas fa-graduation-cap"></i> Future PE Teacher</span>
+              <span class="tag" id="tag5"><i class="fas fa-flask"></i> Science Student</span>
+              <span class="tag" id="tag6"><i class="fas fa-video"></i> Video Editor</span>
+              <span class="tag" id="tag7"><i class="fas fa-user-graduate"></i> F5 Student</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass" style="margin-top:1.5rem;">
+          <div class="card-header">
+            <i class="fas fa-graduation-cap" style="color:#7c3aed;"></i>
+            <h2 id="eduTitle">Education</h2>
+          </div>
+          <div class="edu-item">
+            <div class="edu-icon"><i class="fas fa-school"></i></div>
+            <div>
+              <h4 id="eduSchool">St. Joseph Diocesan College</h4>
+              <p class="edu-meta" id="eduMeta">(The Fifth School) · Macau · F5 Science Class</p>
+              <p class="edu-date" id="eduDate"><i class="far fa-calendar-alt"></i> Expected: July 2027</p>
+              <p class="edu-meta" style="margin-top:0.3rem;" id="eduClass"><i class="fas fa-flask"></i> Science Class</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXTRACURRICULARS -->
+        <div class="card glass" style="margin-top:1.5rem;">
+          <div class="card-header">
+            <i class="fas fa-star" style="color:#ff6b6b;"></i>
+            <h2 id="extraTitle">Extracurriculars</h2>
+          </div>
+          <div class="extra-list">
+            <div class="extra-item">
+              <div class="extra-icon" style="background:rgba(0,240,255,0.15);"><i class="fas fa-swimmer" style="color:#00f0ff;"></i></div>
+              <div>
+                <h4 id="extra1">Macau Swimming Team</h4>
+                <p class="extra-date" id="extra1Date">Jan 2018 – Dec 2025</p>
+                <p class="extra-desc" id="extra1Desc">Represented Macau in competitive swimming events</p>
+              </div>
+            </div>
+            <div class="extra-item">
+              <div class="extra-icon" style="background:rgba(124,58,237,0.15);"><i class="fas fa-handball" style="color:#7c3aed;"></i> 🤾</div>
+              <div>
+                <h4 id="extra2">School Handball Team</h4>
+                <p class="extra-date" id="extra2Date">Sep 2022 – Sep 2024</p>
+                <p class="extra-desc" id="extra2Desc">Team player, developed coordination and strategy</p>
+              </div>
+            </div>
+            <div class="extra-item">
+              <div class="extra-icon" style="background:rgba(255,107,107,0.15);"><i class="fas fa-video" style="color:#ff6b6b;"></i></div>
+              <div>
+                <h4 id="extra3">iSchoolTV (Editor)</h4>
+                <p class="extra-date" id="extra3Date">Work Experience</p>
+                <p class="extra-desc" id="extra3Desc">Edited video content for school broadcasts</p>
+              </div>
+            </div>
+            <div class="extra-item">
+              <div class="extra-icon" style="background:rgba(0,240,255,0.15);"><i class="fas fa-user-graduate" style="color:#00f0ff;"></i></div>
+              <div>
+                <h4 id="extra4">School Prefect</h4>
+                <p class="extra-date" id="extra4Date">Student Responsibility</p>
+                <p class="extra-desc" id="extra4Desc">Recycled plastic bottles, promoted environmental protection awareness</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="about-right">
+        <div class="card glass">
+          <div class="card-header">
+            <i class="fas fa-code" style="color:#00f0ff;"></i>
+            <h2 id="skillsTitle">Skills</h2>
+          </div>
+
+          <!-- SKILL CATEGORIES -->
+          <!-- Technical Skills -->
+          <div style="margin-bottom:1.2rem;">
+            <h4 style="color:#00f0ff; font-size:0.9rem; font-weight:600; margin-bottom:0.5rem; letter-spacing:0.5px; border-bottom:1px solid rgba(0,240,255,0.1); padding-bottom:0.3rem;">
+              <i class="fas fa-laptop-code"></i> <span id="skillCategory1">Technical Skills</span>
+            </h4>
+            <div class="skill-item">
+              <div class="label"><span><i class="fas fa-file-excel"></i> <span id="skill1">Microsoft Excel</span></span><span id="skill1Pct">100%</span></div>
+              <div class="skill-bar">
+                <div class="fill" style="width:100%;"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="label"><span><i class="fas fa-video"></i> <span id="skill2">Adobe Premiere Pro</span></span><span id="skill2Pct">80%</span></div>
+              <div class="skill-bar">
+                <div class="fill" style="width:80%;"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="label"><span><i class="fas fa-image"></i> <span id="skill3">Adobe Photoshop</span></span><span id="skill3Pct">75%</span></div>
+              <div class="skill-bar">
+                <div class="fill" style="width:75%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Athletic Skills -->
+          <div style="margin-bottom:1.2rem;">
+            <h4 style="color:#7c3aed; font-size:0.9rem; font-weight:600; margin-bottom:0.5rem; letter-spacing:0.5px; border-bottom:1px solid rgba(124,58,237,0.1); padding-bottom:0.3rem;">
+              <i class="fas fa-running"></i> <span id="skillCategory2">Athletic Skills</span>
+            </h4>
+            <div class="skill-item">
+              <div class="label"><span><i class="fas fa-swimmer"></i> <span id="skill4">Competitive Swimming</span></span><span id="skill4Pct">90%</span></div>
+              <div class="skill-bar">
+                <div class="fill" style="width:90%;"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="label"><span>🤾 <span id="skill9">Handball</span></span><span id="skill9Pct">75%</span></div>
+              <div class="skill-bar">
+                <div class="fill" style="width:75%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Skills -->
+          <div>
+            <h4 style="color:#ff6b6b; font-size:0.9rem; font-weight:600; margin-bottom:0.5rem; letter-spacing:0.5px; border-bottom:1px solid rgba(255,107,107,0.1); padding-bottom:0.3rem;">
+              <i class="fas fa-users"></i> <span id="skillCategory3">Soft Skills</span>
+            </h4>
+            <div class="skill-item">
+              <div class="label"><span><i class="fas fa-users"></i> <span id="skill7">Teamwork</span></span><span id="skill7Pct">90%</span></div>
+              <div class="skill-bar">
+                <div class="fill" style="width:90%;"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="label"><span><i class="fas fa-comments"></i> <span id="skill6">Communication Skills</span></span><span id="skill6Pct">85%</span></div>
+              <div class="skill-bar">
+                <div class="fill" style="width:85%;"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="label"><span><i class="fas fa-clock"></i> <span id="skill8">Time Management</span></span><span id="skill8Pct">85%</span></div>
+              <div class="skill-bar">
+                <div class="fill" style="width:85%;"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="label"><span><i class="fas fa-edit"></i> <span id="skill5">Video Storytelling</span></span><span id="skill5Pct">85%</span></div>
+              <div class="skill-bar">
+                <div class="fill" style="width:85%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass" style="margin-top:1.5rem;">
+          <div class="card-header">
+            <i class="fas fa-globe-asia" style="color:#7c3aed;"></i>
+            <h2 id="langTitle">Languages</h2>
+          </div>
+          <div class="language-grid">
+            <div class="lang-item">
+              <span class="lang-flag">🇲🇴</span>
+              <div>
+                <h4 id="lang1">Cantonese</h4>
+                <div class="lang-level"><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span></div>
+                <small id="lang1Level">Native</small>
+              </div>
+            </div>
+            <div class="lang-item">
+              <span class="lang-flag">🇨🇳</span>
+              <div>
+                <h4 id="lang2">Mandarin</h4>
+                <div class="lang-level"><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot"></span></div>
+                <small id="lang2Level">Fluent</small>
+              </div>
+            </div>
+            <div class="lang-item">
+              <span class="lang-flag">🇺🇸</span>
+              <div>
+                <h4 id="lang3">English</h4>
+                <div class="lang-level"><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot"></span><span class="level-dot"></span></div>
+                <small id="lang3Level">Intermediate</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass" style="margin-top:1.5rem;">
+          <div class="card-header">
+            <i class="fas fa-heart" style="color:#ff6b6b;"></i>
+            <h2 id="hobbyTitle">Hobbies</h2>
+          </div>
+          <div class="hobby-grid">
+            <div class="hobby-item"><i class="fas fa-swimmer"></i> <span id="hobby1">Swimming</span></div>
+            <div class="hobby-item"><i class="fas fa-table-tennis"></i> <span id="hobby2">Table Tennis</span></div>
+            <div class="hobby-item"><i class="fas fa-gamepad"></i> <span id="hobby3">Gaming</span></div>
+            <div class="hobby-item"><i class="fas fa-video"></i> <span id="hobby4">Video Editing</span></div>
+          </div>
+        </div>
+
+        <!-- LIFE MOMENTS -->
+        <div class="card glass" style="margin-top:1.5rem;">
+          <div class="card-header">
+            <i class="fas fa-images" style="color:#00f0ff;"></i>
+            <h2 id="lifeTitle">Life Moments</h2>
+          </div>
+          <div class="life-moments-grid">
+            <div class="life-moment" onclick="openLightbox('https://i.postimg.cc/bw8kPzXj/Swim1.jpg', '🏊 Swimming Race')">
+              <img src="https://i.postimg.cc/bw8kPzXj/Swim1.jpg" alt="Swimming Race">
+              <div class="life-moment-caption" id="lifeCap1">🏊 Swimming Race</div>
+            </div>
+            <div class="life-moment" onclick="openLightbox('https://i.postimg.cc/gjSQWMjJ/Handball1.jpg', '🤾 Handball')">
+              <img src="https://i.postimg.cc/gjSQWMjJ/Handball1.jpg" alt="Playing Handball">
+              <div class="life-moment-caption" id="lifeCap2">🤾 Handball</div>
+            </div>
+            <div class="life-moment" onclick="openLightbox('https://i.postimg.cc/RF0TBvHn/Family.jpg', '🏅 Family & Medals')">
+              <img src="https://i.postimg.cc/RF0TBvHn/Family.jpg" alt="Family with Medals">
+              <div class="life-moment-caption" id="lifeCap3">🏅 Family & Medals</div>
+            </div>
+            <div class="life-moment" onclick="openLightbox('https://i.postimg.cc/Y2ZTbs56/Handball-Team.jpg', '🤝 Handball Team')">
+              <img src="https://i.postimg.cc/Y2ZTbs56/Handball-Team.jpg" alt="School Handball Team">
+              <div class="life-moment-caption" id="lifeCap4">🤝 Handball Team</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CERTIFICATES PAGE ========== -->
+  <section id="page-certificates" class="page">
+    <div class="page-header">
+      <h1 class="page-title" id="certsTitle">Certificates & Achievements</h1>
+      <div class="subtitle" id="certsSub">Click on any certificate to view details</div>
+    </div>
+
+    <!-- CERTIFICATES SECTION -->
+    <h2 style="color:#00f0ff; margin-bottom:1.5rem; font-size:1.5rem; display:flex; align-items:center; gap:0.5rem;">
+      <i class="fas fa-certificate"></i> <span id="certsSectionTitle">My Certificates</span>
+    </h2>
+
+    <div class="cert-grid">
+      <!-- Certificate 1 -->
+      <div class="card cert-card glass clickable" data-cert="vocational">
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle" style="background:rgba(255,215,0,0.15); border-color:#ffd700;"><i class="fas fa-medal" style="color:#ffd700;"></i></div>
+        </div>
+        <h3 id="cert1Title">7th Macao Vocational English Contest</h3>
+        <p id="cert1Sub">Student Group - Bronze Award</p>
+        <div class="cert-badge"><i class="fas fa-check-circle"></i> <span id="cert1Badge">Verified</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="cert1Date">June 2026</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="cert1Hint">Click to view</span></div>
+      </div>
+
+      <!-- Certificate 2 -->
+      <div class="card cert-card glass clickable" data-cert="excel">
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle"><i class="fas fa-file-excel"></i></div>
+        </div>
+        <h3 id="cert2Title">Microsoft Excel</h3>
+        <p id="cert2Sub">Associate + Expert Certification</p>
+        <div class="cert-badge"><i class="fas fa-check-circle"></i> <span id="cert2Badge">Verified</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="cert2Date">2026</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="cert2Hint">Click to view</span></div>
+      </div>
+
+      <!-- Certificate 3 -->
+      <div class="card cert-card glass clickable" data-cert="consular">
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle" style="background:rgba(0,240,255,0.15); border-color:#00f0ff;"><i class="fas fa-passport" style="color:#00f0ff;"></i></div>
+        </div>
+        <h3 id="cert3Title">Youth Consular Protection Ambassador</h3>
+        <p id="cert3Sub">Training Pilot Programme</p>
+        <div class="cert-badge"><i class="fas fa-check-circle"></i> <span id="cert3Badge">Verified</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="cert3Date">April 2026</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="cert3Hint">Click to view</span></div>
+      </div>
+
+      <!-- Certificate 4 -->
+      <div class="card cert-card glass clickable" data-cert="fiso">
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle" style="background:rgba(255,215,0,0.15); border-color:#ffd700;"><i class="fas fa-trophy" style="color:#ffd700;"></i></div>
+        </div>
+        <h3 id="cert4Title">FISO English Category 7</h3>
+        <p id="cert4Sub">Silver Award</p>
+        <div class="cert-badge"><i class="fas fa-check-circle"></i> <span id="cert4Badge">Verified</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="cert4Date">November 2025</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="cert4Hint">Click to view</span></div>
+      </div>
+
+      <!-- Certificate 5 -->
+      <div class="card cert-card glass clickable" data-cert="bls">
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle" style="background:rgba(255,107,107,0.15); border-color:#ff6b6b;"><i class="fas fa-heartbeat" style="color:#ff6b6b;"></i></div>
+        </div>
+        <h3 id="cert5Title">Basic Life Support Provider</h3>
+        <p id="cert5Sub">BLS Certification</p>
+        <div class="cert-badge"><i class="fas fa-check-circle"></i> <span id="cert5Badge">Verified</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="cert5Date">July 2025</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="cert5Hint">Click to view</span></div>
+      </div>
+
+      <!-- Certificate 6 -->
+      <div class="card cert-card glass clickable" data-cert="coffee">
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle" style="background:rgba(124,58,237,0.15); border-color:#7c3aed;"><i class="fas fa-mug-hot" style="color:#7c3aed;"></i></div>
+        </div>
+        <h3 id="cert6Title">ICBA Coffee</h3>
+        <p id="cert6Sub">International Coffee & Beverage Association</p>
+        <div class="cert-badge"><i class="fas fa-check-circle"></i> <span id="cert6Badge">Verified</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="cert6Date">January 2025</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="cert6Hint">Click to view</span></div>
+      </div>
+
+      <!-- Certificate 7 -->
+      <div class="card cert-card glass clickable" data-cert="ncte">
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle" style="background:rgba(0,240,255,0.15); border-color:#00f0ff;"><i class="fas fa-book-open" style="color:#00f0ff;"></i></div>
+        </div>
+        <h3 id="cert7Title">NCTE Level 4</h3>
+        <p id="cert7Sub">New Concept Tests of English</p>
+        <div class="cert-badge"><i class="fas fa-check-circle"></i> <span id="cert7Badge">Verified</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="cert7Date">December 2024</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="cert7Hint">Click to view</span></div>
+      </div>
+
+      <!-- Certificate 8 -->
+      <div class="card cert-card glass clickable" data-cert="hangzhou">
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle" style="background:rgba(255,107,107,0.15); border-color:#ff6b6b;"><i class="fas fa-plane" style="color:#ff6b6b;"></i></div>
+        </div>
+        <h3 id="cert8Title">Hangzhou Training Program</h3>
+        <p id="cert8Sub">Representing Macau</p>
+        <div class="cert-badge"><i class="fas fa-check-circle"></i> <span id="cert8Badge">Verified</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="cert8Date">July 2024</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="cert8Hint">Click to view</span></div>
+      </div>
+    </div>
+
+    <!-- PLANNING CERTIFICATES SECTION -->
+    <h2 style="color:#ff6b6b; margin: 2.5rem 0 1.5rem; font-size:1.5rem; display:flex; align-items:center; gap:0.5rem;">
+      <i class="fas fa-clipboard-list"></i> <span id="planTitle">Planning Certificates</span>
+    </h2>
+    <p style="color:#888; margin-bottom:1.5rem; font-size:0.95rem;" id="planSub">Certificates I plan to achieve in the near future</p>
+
+    <div class="cert-grid">
+      <div class="card cert-card glass planning clickable" data-cert="ielts">
+        <span class="planning-badge">📋 <span id="planBadge1">Planning</span></span>
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle" style="background:rgba(0,240,255,0.15); border-color:#00f0ff;"><i class="fas fa-language" style="color:#00f0ff;"></i></div>
+        </div>
+        <h3 id="plan1Title">IELTS</h3>
+        <p id="plan1Sub">International English Language Testing System</p>
+        <div class="cert-badge" style="color:#ff6b6b;"><i class="fas fa-hourglass-half"></i> <span id="plan1Badge2">Planned</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="plan1Date">Target: 2026-2027</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="plan1Hint">Click to view</span></div>
+      </div>
+
+      <div class="card cert-card glass planning clickable" data-cert="coach">
+        <span class="planning-badge">📋 <span id="planBadge2">Planning</span></span>
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle" style="background:rgba(124,58,237,0.15); border-color:#7c3aed;"><i class="fas fa-swimmer" style="color:#7c3aed;"></i></div>
+        </div>
+        <h3 id="plan2Title">Swimming Coach</h3>
+        <p id="plan2Sub">Swimming Coaching Certification</p>
+        <div class="cert-badge" style="color:#ff6b6b;"><i class="fas fa-hourglass-half"></i> <span id="plan2Badge2">Planned</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="plan2Date">Target: 2026-2027</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="plan2Hint">Click to view</span></div>
+      </div>
+
+      <div class="card cert-card glass planning clickable" data-cert="referee">
+        <span class="planning-badge">📋 <span id="planBadge3">Planning</span></span>
+        <div class="cert-icon-wrapper">
+          <div class="cert-icon-circle" style="background:rgba(255,107,107,0.15); border-color:#ff6b6b;"><i class="fas fa-whistle" style="color:#ff6b6b;"></i></div>
+        </div>
+        <h3 id="plan3Title">Swimming Referee</h3>
+        <p id="plan3Sub">Swimming Officiating & Referee Certification</p>
+        <div class="cert-badge" style="color:#ff6b6b;"><i class="fas fa-hourglass-half"></i> <span id="plan3Badge2">Planned</span></div>
+        <span class="cert-date"><i class="far fa-calendar-alt"></i> <span id="plan3Date">Target: 2026-2027</span></span>
+        <div class="click-hint"><i class="fas fa-hand-pointer"></i> <span id="plan3Hint">Click to view</span></div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline-section" style="margin-top:3rem;">
+      <h2 style="color:#00f0ff; margin-bottom:2rem; font-size:1.5rem; display:flex; align-items:center; gap:0.5rem;">
+        <i class="fas fa-clock"></i> <span id="timelineTitle">My Journey Timeline</span>
+      </h2>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#00f0ff;"></div>
+          <div class="timeline-content glass">
+            <div class="timeline-date" id="tl1Date">June 2026</div>
+            <h3 id="tl1Title">7th Macao Vocational English Contest</h3>
+            <p id="tl1Desc">Student Group - Bronze Award.</p>
+            <span class="tag" id="tl1Tag">June 2026</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#00f0ff;"></div>
+          <div class="timeline-content glass">
+            <div class="timeline-date" id="tl2Date">June 2026</div>
+            <h3 id="tl2Title">Microsoft Excel Expert</h3>
+            <p id="tl2Desc">MOS Excel Expert certification - Advanced spreadsheets, data analysis, and business intelligence.</p>
+            <span class="tag" id="tl2Tag">June 2026</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#00f0ff;"></div>
+          <div class="timeline-content glass">
+            <div class="timeline-date" id="tl3Date">April 2026</div>
+            <h3 id="tl3Title">Youth Consular Protection Ambassador</h3>
+            <p id="tl3Desc">Training Pilot Programme + Promotional material works won commendation awards.</p>
+            <span class="tag" id="tl3Tag">April 2026</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#ffd700;"></div>
+          <div class="timeline-content glass">
+            <div class="timeline-date" id="tl4Date">January 2026</div>
+            <h3 id="tl4Title">Microsoft Excel Associate</h3>
+            <p id="tl4Desc">Certified in Microsoft Excel 2019 - Advanced spreadsheets, data analysis, and business tools.</p>
+            <span class="tag" id="tl4Tag">January 2026</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#ff6b6b;"></div>
+          <div class="timeline-content glass">
+            <div class="timeline-date" id="tl5Date">November 2025</div>
+            <h3 id="tl5Title">FISO English Category 7</h3>
+            <p id="tl5Desc">Silver Award in English competition.</p>
+            <span class="tag" id="tl5Tag">November 2025</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#ff6b6b;"></div>
+          <div class="timeline-content glass">
+            <div class="timeline-date" id="tl6Date">July 2025</div>
+            <h3 id="tl6Title">Basic Life Support Provider</h3>
+            <p id="tl6Desc">Certified in CPR, AED usage, and emergency response procedures.</p>
+            <span class="tag" id="tl6Tag">July 2025</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#7c3aed;"></div>
+          <div class="timeline-content glass">
+            <div class="timeline-date" id="tl7Date">January 2025</div>
+            <h3 id="tl7Title">ICBA Coffee Certification</h3>
+            <p id="tl7Desc">International coffee and beverage service certification.</p>
+            <span class="tag" id="tl7Tag">January 2025</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#ffd700;"></div>
+          <div class="timeline-content glass">
+            <div class="timeline-date" id="tl8Date">December 2024</div>
+            <h3 id="tl8Title">NCTE Level 4</h3>
+            <p id="tl8Desc">New Concept Tests of English - Result: Good.</p>
+            <span class="tag" id="tl8Tag">December 2024</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#ffd700;"></div>
+          <div class="timeline-content glass">
+            <div class="timeline-date" id="tl9Date">July 2024</div>
+            <h3 id="tl9Title">Hangzhou Training Program</h3>
+            <p id="tl9Desc">Represented Macau in Hangzhou for two weeks. Enhanced skills and social network.</p>
+            <span class="tag" id="tl9Tag">July 2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDALS SECTION -->
+    <h2 style="color:#7c3aed; margin: 3rem 0 1.5rem; font-size:1.5rem; display:flex; align-items:center; gap:0.5rem;">
+      <i class="fas fa-swimmer"></i> <span id="medalsTitle">My Medals</span>
+    </h2>
+
+    <div class="medals-section">
+      <div class="card medal-group glass">
+        <h3 style="color:#00f0ff; margin-bottom:0.5rem;" id="medal1Title">🏊 Macau Age Group Swimming Competitions</h3>
+        <div class="medal-images">
+          <div class="medal-image" onclick="openLightbox('https://i.postimg.cc/CLP1dYXZ/Age-Group.jpg', '🏊 Age Group - Image 1')">
+            <img src="https://i.postimg.cc/CLP1dYXZ/Age-Group.jpg" alt="Age Group Medal 1">
+            <div class="medal-overlay"><i class="fas fa-search-plus"></i></div>
+          </div>
+          <div class="medal-image" onclick="openLightbox('https://i.postimg.cc/Yqn9jkZv/Age-Group-2023.jpg', '🏊 Age Group - Image 2')">
+            <img src="https://i.postimg.cc/Yqn9jkZv/Age-Group-2023.jpg" alt="Age Group Medal 2">
+            <div class="medal-overlay"><i class="fas fa-search-plus"></i></div>
+          </div>
+        </div>
+        <p style="color:#aaa; font-size:0.9rem; margin-top:0.5rem;" id="medal1Desc">🏅 <strong>24 Medals</strong> · 4 Gold · 15 Silver · 5 Bronze (2019-2026)</p>
+      </div>
+
+      <div class="card medal-group glass">
+        <h3 style="color:#7c3aed; margin-bottom:0.5rem;" id="medal2Title">🏆 Macau Swimming Championships</h3>
+        <div class="medal-images single-image">
+          <div class="medal-image" onclick="openLightbox('https://i.postimg.cc/1trRSZDp/Champ.jpg', '🏆 Macau Swimming Championships')">
+            <img src="https://i.postimg.cc/1trRSZDp/Champ.jpg" alt="Macau Championships">
+            <div class="medal-overlay"><i class="fas fa-search-plus"></i></div>
+          </div>
+        </div>
+        <p style="color:#aaa; font-size:0.9rem; margin-top:0.5rem;" id="medal2Desc">🏅 <strong>3 Medals</strong> · 2 Silver · 1 Bronze (2022-2024)</p>
+      </div>
+
+      <div class="card medal-group glass">
+        <h3 style="color:#ff6b6b; margin-bottom:0.5rem;" id="medal3Title">🏫 Inter-school Swimming Competitions</h3>
+        <div class="medal-images single-image">
+          <div class="medal-image" onclick="openLightbox('https://i.postimg.cc/xC3jQSL3/Inter-school.jpg', '🏫 Inter-school Swimming')">
+            <img src="https://i.postimg.cc/xC3jQSL3/Inter-school.jpg" alt="Inter-school Swimming">
+            <div class="medal-overlay"><i class="fas fa-search-plus"></i></div>
+          </div>
+        </div>
+        <p style="color:#aaa; font-size:0.9rem; margin-top:0.5rem;" id="medal3Desc">🏅 <strong>11 Medals</strong> · 1 Gold · 6 Silver · 4 Bronze (2020-2026)</p>
+      </div>
+
+      <div class="card medal-group glass">
+        <h3 style="color:#ffd700; margin-bottom:0.5rem;" id="medal4Title">🏅 Individual Overall Championships</h3>
+        <div class="medal-images">
+          <div class="medal-image" onclick="openLightbox('https://i.postimg.cc/zXfy5p0N/2nd.jpg', '🏅 Individual Overall 2nd Runner-Up - June 2023')">
+            <img src="https://i.postimg.cc/zXfy5p0N/2nd.jpg" alt="2nd Runner-Up 2023">
+            <div class="medal-overlay"><i class="fas fa-search-plus"></i></div>
+          </div>
+          <div class="medal-image" onclick="openLightbox('https://i.postimg.cc/RV0W9GXx/5th.jpg', '🏅 Individual Overall 5th Place - June 2022')">
+            <img src="https://i.postimg.cc/RV0W9GXx/5th.jpg" alt="5th Place 2022">
+            <div class="medal-overlay"><i class="fas fa-search-plus"></i></div>
+          </div>
+        </div>
+        <p style="color:#aaa; font-size:0.9rem; margin-top:0.5rem;" id="medal4Desc">🏅 <strong>2 Trophies</strong> · 2nd Runner-Up (June 2023) · 5th Place (June 2022)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MY WORKS PAGE ========== -->
+  <section id="page-works" class="page">
+    <div class="page-header">
+      <h1 class="page-title" id="worksTitle">My Works</h1>
+      <div class="subtitle" id="worksSub">Click on any video to watch</div>
+    </div>
+
+    <div class="works-grid">
+      <!-- Video 1: iSchoolTV Videos -->
+      <div class="card work-project glass" onclick="window.open('https://www.youtube.com/watch?v=a_dYG9gEUb0', '_blank');">
+        <div class="project-video">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/a_dYG9gEUb0/maxresdefault.jpg" alt="iSchoolTV Videos">
+            <div class="video-play-btn"><i class="fas fa-play-circle"></i></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 id="work1Title">🎬 iSchoolTV Videos</h3>
+          <p class="project-desc" id="work1Desc">School broadcast video production. Created engaging visual stories for the school community.</p>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work1Tag1">Video Editing</span></span>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work1Tag2">School Broadcast</span></span>
+          <button class="watch-btn" onclick="event.stopPropagation(); window.open('https://www.youtube.com/watch?v=a_dYG9gEUb0', '_blank');"><span id="work1Btn">▶ Watch Video</span></button>
+        </div>
+      </div>
+
+      <!-- Video 2: Youth Consular Protection Ambassador -->
+      <div class="card work-project glass" onclick="window.open('https://youtu.be/BQnMOyKnJz0', '_blank');">
+        <div class="project-video">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/BQnMOyKnJz0/maxresdefault.jpg" alt="Youth Consular Protection Ambassador">
+            <div class="video-play-btn"><i class="fas fa-play-circle"></i></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 id="work2Title">🛂 Youth Consular Protection Ambassador</h3>
+          <p class="project-desc" id="work2Desc">Promotional video created for the Youth Consular Protection Ambassador Training Programme.</p>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work2Tag1">Video Production</span></span>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work2Tag2">Ambassador Programme</span></span>
+          <button class="watch-btn" onclick="event.stopPropagation(); window.open('https://youtu.be/BQnMOyKnJz0', '_blank');"><span id="work2Btn">▶ Watch Video</span></button>
+        </div>
+      </div>
+
+      <!-- Video 3: 7th Macao Vocational English Contest -->
+      <div class="card work-project glass" onclick="window.open('https://www.youtube.com/watch?v=xtdsvnKxqdg', '_blank');">
+        <div class="project-video">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/xtdsvnKxqdg/maxresdefault.jpg" alt="7th Macao Vocational English Contest">
+            <div class="video-play-btn"><i class="fas fa-play-circle"></i></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 id="work3Title">🏆 7th Macao Vocational English Contest</h3>
+          <p class="project-desc" id="work3Desc">"聖五英隊" - Bronze Award winning video: "澳門世遺尋寶" (Macau Heritage Treasure Hunt).</p>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work3Tag1">English</span></span>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work3Tag2">Bronze Award</span></span>
+          <span class="tag" style="background:rgba(205,127,50,0.15);color:#cd7f32;">🥉 <span id="work3Tag3">Bronze Award</span></span>
+          <button class="watch-btn" onclick="event.stopPropagation(); window.open('https://www.youtube.com/watch?v=xtdsvnKxqdg', '_blank');"><span id="work3Btn">▶ Watch Video</span></button>
+        </div>
+      </div>
+
+      <!-- Video 4: History Project - 舊徑尋商蹤 -->
+      <div class="card work-project glass" onclick="window.open('https://youtu.be/Q0DbGHK5Jgo', '_blank');">
+        <div class="project-video">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/Q0DbGHK5Jgo/maxresdefault.jpg" alt="History Project - 舊徑尋商蹤">
+            <div class="video-play-btn"><i class="fas fa-play-circle"></i></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 id="work4Title">📜 History Project: 舊徑尋商蹤</h3>
+          <p class="project-desc" id="work4Desc">Macau heritage walking tour exploring the centuries-old commercial trails and trade history.</p>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work4Tag1">History</span></span>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work4Tag2">Macau Heritage</span></span>
+          <button class="watch-btn" onclick="event.stopPropagation(); window.open('https://youtu.be/Q0DbGHK5Jgo', '_blank');"><span id="work4Btn">▶ Watch Video</span></button>
+        </div>
+      </div>
+
+      <!-- Video 5: Anti-bullying Project - 錯認 -->
+      <div class="card work-project glass" onclick="window.open('https://youtu.be/NwFoJ95S1ps', '_blank');">
+        <div class="project-video">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/NwFoJ95S1ps/maxresdefault.jpg" alt="Anti-bullying Project - 錯認">
+            <div class="video-play-btn"><i class="fas fa-play-circle"></i></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 id="work5Title">🛡️ Anti-bullying Project: 錯認</h3>
+          <p class="project-desc" id="work5Desc">Student video project addressing bullying awareness and prevention in schools.</p>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work5Tag1">Anti-bullying</span></span>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work5Tag2">Social Awareness</span></span>
+          <button class="watch-btn" onclick="event.stopPropagation(); window.open('https://youtu.be/NwFoJ95S1ps', '_blank');"><span id="work5Btn">▶ Watch Video</span></button>
+        </div>
+      </div>
+
+      <!-- Video 6: Freshwater Supply -->
+      <div class="card work-project glass" onclick="window.open('https://youtu.be/M72ps1gf5Ak', '_blank');">
+        <div class="project-video">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/M72ps1gf5Ak/maxresdefault.jpg" alt="Freshwater Supply">
+            <div class="video-play-btn"><i class="fas fa-play-circle"></i></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 id="work6Title">🌍 Freshwater Supply</h3>
+          <p class="project-desc" id="work6Desc">Geography project video exploring freshwater resources and environmental topics.</p>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work6Tag1">Geography</span></span>
+          <span class="tag"><i class="fas fa-tag"></i> <span id="work6Tag2">Environment</span></span>
+          <button class="watch-btn" onclick="event.stopPropagation(); window.open('https://youtu.be/M72ps1gf5Ak', '_blank');"><span id="work6Btn">▶ Watch Video</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FIND ME PAGE ========== -->
+  <section id="page-findme" class="page">
+    <div class="page-header">
+      <h1 class="page-title" id="findTitle">Find Me</h1>
+      <div class="subtitle" id="findSub">Let's connect — I'd love to hear from you</div>
+    </div>
+
+    <div class="findme-grid">
+      <div class="contact-info">
+        <div class="card glass contact-card">
+          <div class="contact-icon" style="background:rgba(0,240,255,0.15);"><i class="fas fa-envelope" style="color:#00f0ff;"></i></div>
+          <div>
+            <h4 id="findEmail">Email</h4>
+            <a href="mailto:fynnannabella1111@gmail.com">fynnannabella1111@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="card glass contact-card">
+          <div class="contact-icon" style="background:rgba(124,58,237,0.15);"><i class="fas fa-phone" style="color:#7c3aed;"></i></div>
+          <div>
+            <h4 id="findPhone">Phone</h4>
+            <a href="tel:+85363940603">(+853) 6394 0603</a>
+          </div>
+        </div>
+
+        <div class="card glass contact-card">
+          <div class="contact-icon" style="background:rgba(255,107,107,0.15);"><i class="fas fa-map-marker-alt" style="color:#ff6b6b;"></i></div>
+          <div>
+            <h4 id="findAddress">Address</h4>
+            <!-- CHINESE ADDRESS -->
+            <p id="findAddressText">澳門筷子基南街407號寶翠花園利星閣13樓H</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form card glass">
+        <h3 style="margin-bottom:1rem;"><i class="fas fa-paper-plane" style="color:#00f0ff;"></i> <span id="findFormTitle">Send a Message</span></h3>
+        <form id="contactForm" onsubmit="sendEmail(event)">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required id="findInputName">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" required id="findInputEmail">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="form-group">
+            <textarea rows="4" placeholder="Your Message" required id="findInputMsg"></textarea>
+            <i class="fas fa-pen"></i>
+          </div>
+          <button type="submit"><i class="fas fa-paper-plane"></i> <span id="findSendBtn">Send Message</span></button>
+        </form>
+        <div id="formFeedback" style="margin-top:0.8rem; color:#00f0ff; font-weight:500;"></div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:2rem; margin-top:2.5rem; justify-content:center; flex-wrap:wrap;">
+      <a href="https://www.instagram.com/annabella_chau1111/" target="_blank" class="social-link-modern" style="background:linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
+        <i class="fab fa-instagram"></i>
+        <span id="socialInsta">Instagram</span>
+      </a>
+      <a href="https://weixin.qq.com/" target="_blank" class="social-link-modern" style="background:linear-gradient(135deg, #07c160, #06ad56);">
+        <i class="fab fa-weixin"></i>
+        <span id="socialWechat">WeChat</span>
+        <small style="display:block; font-size:0.6rem; opacity:0.8; margin-top:2px;" id="socialWechatId">ID: AnnabellaChau1111</small>
+      </a>
+      <a href="https://discord.com/users/sleepyfynn" target="_blank" class="social-link-modern" style="background:linear-gradient(135deg, #5865F2, #4752c4);">
+        <i class="fab fa-discord"></i>
+        <span id="socialDiscord">Discord</span>
+        <small style="display:block; font-size:0.6rem; opacity:0.8; margin-top:2px;" id="socialDiscordId">@sleepyfynn</small>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- ========== CERTIFICATE MODAL WITH SLIDER ========== -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-content glass">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div class="modal-body">
+      <div class="modal-image">
+        <div class="slider-container" id="sliderContainer">
+          <div class="slider-wrapper" id="sliderWrapper">
+            <!-- Images inserted by JavaScript -->
+          </div>
+          <button class="slider-btn slider-prev" id="sliderPrev"><i class="fas fa-chevron-left"></i></button>
+          <button class="slider-btn slider-next" id="sliderNext"><i class="fas fa-chevron-right"></i></button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <div class="slider-click-overlay" id="sliderClickOverlay" onclick="openLightboxFromSlider()"></div>
+        </div>
+      </div>
+      <div class="modal-info">
+        <h2 id="modalTitle">Certificate Title</h2>
+        <p class="modal-date" id="modalDate"><i class="far fa-calendar-alt"></i> Date</p>
+        <p class="modal-desc" id="modalDesc">Certificate description goes here.</p>
+        <div class="modal-tags" id="modalTags">
+          <span class="tag">Skill 1</span>
+          <span class="tag">Skill 2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LIGHTBOX ========== -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightboxImage" src="" alt="">
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
