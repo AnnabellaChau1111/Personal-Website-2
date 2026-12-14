@@ -36,12 +36,14 @@ var navLinks = document.getElementById("navLinks");
 hamburger.addEventListener("click", function () {
   hamburger.classList.toggle("active");
   navLinks.classList.toggle("open");
+  hamburger.setAttribute("aria-expanded", navLinks.classList.contains("open") ? "true" : "false");
 });
 
 document.querySelectorAll(".nav-links a").forEach(function (link) {
   link.addEventListener("click", function () {
     hamburger.classList.remove("active");
     navLinks.classList.remove("open");
+    hamburger.setAttribute("aria-expanded", "false");
   });
 });
 
@@ -91,19 +93,19 @@ function sendEmail(event) {
   try {
     window.location.href = mailtoLink;
     feedback.textContent = "📧 Opening your email client...";
-    feedback.style.color = "#00f0ff";
+    feedback.style.color = "var(--accent)";
   } catch (error) {
     navigator.clipboard
       .writeText("fynnannabella1111@gmail.com")
       .then(function () {
         feedback.textContent =
           "📋 Email address copied to clipboard! Please send your message to fynnannabella1111@gmail.com";
-        feedback.style.color = "#00f0ff";
+        feedback.style.color = "var(--accent)";
       })
       .catch(function () {
         feedback.textContent =
           "📧 Please send your message to: fynnannabella1111@gmail.com";
-        feedback.style.color = "#ff6b6b";
+        feedback.style.color = "var(--coral)";
       });
   }
 
@@ -114,7 +116,7 @@ function sendEmail(event) {
     ) {
       feedback.textContent =
         "✅ If your email client opened, please send the message!";
-      feedback.style.color = "#00f0ff";
+      feedback.style.color = "var(--accent)";
     }
   }, 2000);
 
@@ -138,7 +140,8 @@ function openLightbox(imageUrl, caption) {
 function closeLightbox() {
   var lightbox = document.getElementById("lightbox");
   lightbox.classList.remove("active");
-  document.body.style.overflow = "";
+  var modalOpen = document.getElementById("certModal").classList.contains("active");
+  document.body.style.overflow = modalOpen ? "hidden" : "";
 }
 
 function openLightboxFromSlider() {
@@ -159,7 +162,11 @@ function openLightboxFromSlider() {
 
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
-    closeLightbox();
+    var lightbox = document.getElementById("lightbox");
+    if (lightbox.classList.contains("active")) {
+      e.stopImmediatePropagation();
+      closeLightbox();
+    }
   }
 });
 
@@ -179,122 +186,172 @@ var currentSlide = 0;
 var currentImages = [];
 
 var certData = {
+  referee: {
+    title: "Swimming Officials Training Course 2026",
+    titleZh: "2026 年度游泳裁判員培訓班",
+    date: "14 December 2026",
+    dateZh: "2026年12月14日",
+    desc:
+      "Certificate issued by the Associação Geral de Natação de Macau, China after passing the written examination and practical training for the 2026 Swimming Officials Training Course. Certificate no. AGNMC-SWJ2026-05.",
+    descZh:
+      "由中國澳門游泳總會頒發。完成2026年度游泳裁判員培訓班，並通過筆試及泳賽實習。證書編號：AGNMC-SWJ2026-05。",
+    images: ["./assets/certs/swimming-referee-2026.jpg"],
+    tags: ["Swimming", "Referee", "Officiating", "2026"],
+    tagsZh: ["游泳", "裁判", "賽事官員", "2026"]
+  },
+  ielts: {
+    title: "IELTS Academic — Overall Band 6.5",
+    titleZh: "IELTS 學術模式 — 總分 6.5",
+    date: "31 October 2026",
+    dateZh: "2026年10月31日",
+    desc:
+      "IELTS Academic test report — Overall Band 6.5 (CEFR B2). Listening 7.0 · Reading 6.0 · Writing 6.0 · Speaking 6.5. Sensitive personal identifiers have been pixelated in the public image.",
+    descZh:
+      "IELTS 學術模式成績：總分 6.5（CEFR B2）；Listening 7.0、Reading 6.0、Writing 6.0、Speaking 6.5。公開版本已遮蓋個人資料。",
+    images: ["./assets/certs/ielts-2026.jpg"],
+    tags: ["English", "IELTS", "Academic", "B2"],
+    tagsZh: ["英語", "IELTS", "學術", "B2"]
+  },
+  "macao-s2": {
+    title: "Macao Foundation Award — Excellence in Physical Education",
+    titleZh: "澳門基金會獎狀（體育成績優異）",
+    date: "13 July 2026",
+    dateZh: "2026年7月13日",
+    desc:
+      "Macao Foundation Prize awarded for excellent performance in Physical Education in the 2025/2026 school year, Senior Secondary 2, at Colégio Diocesano de São José 5 (The Fifth School).",
+    descZh:
+      "2025/2026學年於聖若瑟教區中學第五校高中教育二年級體育成績優異，獲頒澳門基金會獎。",
+    images: ["./assets/certs/macao-foundation-senior-2.jpg"],
+    tags: ["Macao Foundation", "Physical Education", "Senior 2", "Award"],
+    tagsZh: ["澳門基金會", "體育", "高中二年級", "獎項"]
+  },
   vocational: {
     title: "7th Macao Vocational English Contest - Bronze Award",
+    titleZh: "第七屆澳門職業英語比賽 - 銅獎",
     date: "June 2026",
+    dateZh: "2026年6月",
     desc:
       '7th Macao Vocational English Contest - Student Group Bronze Award. Team "聖五英隊" created a video titled "澳門世遺尋寶" (Macau Heritage Treasure Hunt).',
-    images: ["https://i.postimg.cc/W4NLLJpB/bronze.jpg"],
-    tags: ["English", "Competition", "Bronze Award", "Video Production"],
     descZh:
       "第七屆澳門職業英語比賽 - 學生組銅獎。隊伍「聖五英隊」創作了名為「澳門世遺尋寶」的影片。",
-    titleZh: "第七屆澳門職業英語比賽 - 銅獎"
+    images: ["https://i.postimg.cc/W4NLLJpB/bronze.jpg"],
+    tags: ["English", "Competition", "Bronze Award", "Video Production"],
+    tagsZh: ["英語", "比賽", "銅獎", "影片製作"]
   },
   excel: {
     title: "Microsoft Excel - Associate & Expert",
+    titleZh: "Microsoft Excel - 助理及專家認證",
     date: "January & June 2026",
+    dateZh: "2026年1月及6月",
     desc:
       "Microsoft Office Specialist: Excel Associate and Expert certifications. Advanced proficiency in spreadsheets, formulas, pivot tables, data analysis, and business intelligence.",
-    images: ["https://i.postimg.cc/TYbXr643/MOS.png"],
-    tags: ["Excel", "Data Analysis", "Expert", "MOS Expert"],
     descZh:
       "Microsoft Office Specialist: Excel 助理和專家認證。精通試算表、公式、樞紐分析表、數據分析和商業智能。",
-    titleZh: "Microsoft Excel - 助理及專家認證"
+    images: ["https://i.postimg.cc/TYbXr643/MOS.png"],
+    tags: ["Excel", "Data Analysis", "Expert", "MOS Expert"],
+    tagsZh: ["Excel", "數據分析", "專家", "MOS 專家"]
   },
   consular: {
     title: "Youth Consular Protection Ambassador",
+    titleZh: "青年領保宣傳大使培訓先導計劃",
     date: "April 2026",
+    dateZh: "2026年4月",
     desc:
       "Training Pilot Programme for Youth Consular Protection Ambassadors. Completed training in consular services, citizen protection, diplomatic protocols, and emergency response.",
+    descZh:
+      "青年領保宣傳大使培訓先導計劃。完成領事服務、公民保護、外交禮儀和應變培訓。",
     images: [
       "https://i.postimg.cc/NMkGtwRT/cerf.jpg",
       "https://i.postimg.cc/ydy6Kz0n/video-third.jpg"
     ],
     tags: ["Consular", "Ambassador", "Training", "Commendation"],
-    descZh:
-      "青年領保宣傳大使培訓先導計劃。完成領事服務、公民保護、外交禮儀和應變培訓。",
-    titleZh: "青年領保宣傳大使培訓先導計劃"
+    tagsZh: ["領事", "大使", "培訓", "嘉許"]
   },
   fiso: {
     title: "FISO English Category 7 - Silver Award",
+    titleZh: "FISO 英語第七級 - 銀獎",
     date: "November 2025",
+    dateZh: "2025年11月",
     desc:
       "FISO English competition - Category 7. Silver Award for advanced English language skills.",
+    descZh: "FISO 英語比賽第七級 - 銀獎。展現高階英語能力。",
     images: ["https://i.postimg.cc/XJkNW099/FISO.jpg"],
     tags: ["English", "Competition", "Silver Award"],
-    descZh: "FISO 英語比賽第七級 - 銀獎。展現高階英語能力。",
-    titleZh: "FISO 英語第七級 - 銀獎"
+    tagsZh: ["英語", "比賽", "銀獎"]
+  },
+  "macao-s1": {
+    title: "Macao Foundation Award — Excellence in Physical Education",
+    titleZh: "澳門基金會獎狀（體育成績優異）",
+    date: "15 July 2025",
+    dateZh: "2025年7月15日",
+    desc:
+      "Macao Foundation Prize awarded for excellent performance in Physical Education in the 2024/2025 school year, Senior Secondary 1, at Colégio Diocesano de São José 5 (The Fifth School).",
+    descZh:
+      "2024/2025學年於聖若瑟教區中學第五校高中教育一年級體育成績優異，獲頒澳門基金會獎。",
+    images: ["./assets/certs/macao-foundation-senior-1.jpg"],
+    tags: ["Macao Foundation", "Physical Education", "Senior 1", "Award"],
+    tagsZh: ["澳門基金會", "體育", "高中一年級", "獎項"]
   },
   bls: {
     title: "Basic Life Support Provider",
+    titleZh: "基本生命支援提供者",
     date: "July 2025",
+    dateZh: "2025年7月",
     desc:
       "BLS certification - CPR, AED usage, emergency response, and life-saving interventions.",
+    descZh: "基本生命支援提供者認證 - CPR、AED使用、緊急應變。",
     images: ["https://i.postimg.cc/FRVFvQ03/BLS.jpg"],
     tags: ["First Aid", "CPR", "Emergency"],
-    descZh: "基本生命支援提供者認證 - CPR、AED使用、緊急應變。",
-    titleZh: "基本生命支援提供者"
+    tagsZh: ["急救", "CPR", "緊急應變"]
   },
   coffee: {
     title: "ICBA Coffee Certification",
+    titleZh: "ICBA 咖啡認證",
     date: "January 2025",
+    dateZh: "2025年1月",
     desc:
       "International Coffee & Beverage Association certification in coffee brewing, espresso, latte art, and service standards.",
+    descZh: "國際咖啡與飲料協會認證 - 咖啡沖泡、濃縮咖啡、拉花藝術。",
     images: ["https://i.postimg.cc/gJHcpP3y/IBCA-coffee.jpg"],
     tags: ["Coffee", "Barista", "Beverage"],
-    descZh: "國際咖啡與飲料協會認證 - 咖啡沖泡、濃縮咖啡、拉花藝術。",
-    titleZh: "ICBA 咖啡認證"
+    tagsZh: ["咖啡", "咖啡師", "飲品"]
   },
   ncte: {
     title: "NCTE Level 4 - Good",
+    titleZh: "NCTE 第四級",
     date: "December 2024",
+    dateZh: "2024年12月",
     desc:
       "New Concept Tests of English Level 4 - Result: Good. Strong English proficiency.",
+    descZh: "新概念英語測試第四級 - 成績良好。展現良好英語能力。",
     images: ["https://i.postimg.cc/267jYfnw/NCTE.jpg"],
     tags: ["English", "Language", "Proficiency"],
-    descZh: "新概念英語測試第四級 - 成績良好。展現良好英語能力。",
-    titleZh: "NCTE 第四級"
+    tagsZh: ["英語", "語言", "能力"]
   },
   hangzhou: {
     title: "Hangzhou Training Program",
+    titleZh: "杭州培訓計劃",
     date: "July 2024",
+    dateZh: "2024年7月",
     desc:
       "Training in Hangzhou representing Macau. Two-week intensive program on professional skills, cultural exchange, and networking.",
-    images: ["https://i.postimg.cc/V6WswcXq/hangzhou.jpg"],
-    tags: ["Training", "Macau", "Hangzhou", "Networking"],
     descZh:
       "杭州培訓 - 代表澳門參加。兩週密集課程，提升專業技能、文化交流和社交網絡。",
-    titleZh: "杭州培訓計劃"
-  },
-  ielts: {
-    title: "IELTS - International English Language Testing System",
-    date: "Target: 2026-2027",
-    desc:
-      "IELTS is an internationally recognized English proficiency test for education and career opportunities.",
-    images: [],
-    tags: ["English", "IELTS", "Planning", "Future"],
-    descZh: "IELTS 國際英語測試 - 為升學和職業發展創造機會。",
-    titleZh: "IELTS 國際英語測試"
+    images: ["https://i.postimg.cc/V6WswcXq/hangzhou.jpg"],
+    tags: ["Training", "Macau", "Hangzhou", "Networking"],
+    tagsZh: ["培訓", "澳門", "杭州", "交流"]
   },
   coach: {
     title: "Swimming Coach Certification",
+    titleZh: "游泳教練認證",
     date: "Target: 2026-2027",
+    dateZh: "目標：2026-2027年",
     desc:
       "Swimming Coach certification to train and develop swimmers of all levels for teaching and coaching.",
+    descZh: "游泳教練認證 - 訓練各級游泳運動員，為成為體育老師做好準備。",
     images: [],
     tags: ["Swimming", "Coach", "Teaching", "Planning"],
-    descZh: "游泳教練認證 - 訓練各級游泳運動員，為成為體育老師做好準備。",
-    titleZh: "游泳教練認證"
-  },
-  referee: {
-    title: "Swimming Referee & Officiating Certification",
-    date: "Target: 2026-2027",
-    desc:
-      "Swimming Referee certification to officiate competitions, ensuring fair play and proper event management.",
-    images: [],
-    tags: ["Swimming", "Referee", "Officiating", "Planning"],
-    descZh: "游泳裁判認證 - 在各級游泳比賽中擔任裁判，確保公平競爭。",
-    titleZh: "游泳裁判認證"
+    tagsZh: ["游泳", "教練", "教學", "計劃"]
   }
 };
 
@@ -314,8 +371,14 @@ function setupSlider(images) {
   var modalImage = document.querySelector(".modal-image");
   if (!images || images.length === 0) {
     modalImage.classList.add("no-image");
+    var noImageTitle = currentLang === "zh" ? "計劃考取的證書" : "Planning Certificate";
+    var noImageSub = currentLang === "zh" ? "證書圖片稍後上載" : "Image coming soon";
     modalImage.innerHTML =
-      '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;width:100%;height:100%;"><div style="font-size:4rem;color:#ff6b6b;opacity:0.5;">📋</div><div style="color:#888;font-size:0.9rem;margin-top:0.5rem;">Planning Certificate<br><small style="color:#666;">Image coming soon</small></div></div>';
+      '<div class="no-image-state"><div class="no-image-icon">📋</div><div class="no-image-title">' +
+      noImageTitle +
+      "</div><small>" +
+      noImageSub +
+      "</small></div>";
     currentImages = [];
     return;
   }
@@ -367,23 +430,37 @@ function setupSlider(images) {
   updateSlider(0);
 }
 
+function openCertificate(card) {
+  var data = certData[card.dataset.cert];
+  if (!data) return;
+
+  var isZh = currentLang === "zh";
+  modalTitle.textContent = isZh && data.titleZh ? data.titleZh : data.title;
+  modalDate.innerHTML =
+    '<i class="far fa-calendar-alt"></i> ' +
+    (isZh && data.dateZh ? data.dateZh : data.date);
+  modalDesc.textContent = isZh && data.descZh ? data.descZh : data.desc;
+  var tags = isZh && data.tagsZh ? data.tagsZh : data.tags;
+  modalTags.innerHTML = tags
+    .map(function (tag) {
+      return '<span class="tag">' + tag + "</span>";
+    })
+    .join("");
+  setupSlider(data.images);
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
 document.querySelectorAll(".cert-card.clickable").forEach(function (card) {
   card.addEventListener("click", function (e) {
     if (e.target.closest(".planning-badge")) return;
-    var data = certData[this.dataset.cert];
-    if (data) {
-      var isZh = currentLang === "zh";
-      modalTitle.textContent = isZh && data.titleZh ? data.titleZh : data.title;
-      modalDate.innerHTML = '<i class="far fa-calendar-alt"></i> ' + data.date;
-      modalDesc.textContent = isZh && data.descZh ? data.descZh : data.desc;
-      modalTags.innerHTML = data.tags
-        .map(function (tag) {
-          return '<span class="tag">' + tag + "</span>";
-        })
-        .join("");
-      setupSlider(data.images);
-      modal.classList.add("active");
-      document.body.style.overflow = "hidden";
+    openCertificate(card);
+  });
+
+  card.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openCertificate(card);
     }
   });
 });
@@ -401,7 +478,11 @@ modal.addEventListener("click", function (e) {
 });
 
 document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape" && modal.classList.contains("active")) {
+  if (
+    e.key === "Escape" &&
+    modal.classList.contains("active") &&
+    !document.getElementById("lightbox").classList.contains("active")
+  ) {
     modal.classList.remove("active");
     document.body.style.overflow = "";
   }
@@ -419,7 +500,7 @@ var translations = {
     logoName: "CHAU I MAN",
     heroBadge: "✦ OPEN TO OPPORTUNITIES",
     heroName: "CHAU I MAN",
-    heroSubtitle: "F5 Student · Athlete · Future PE Teacher · Video Editor",
+    heroSubtitle: "F6 Student · Athlete · Future PE Teacher · Video Editor",
     heroDesc:
       '"From the pool to the classroom — inspiring others through sports, education, and creativity."',
     statYears: "5+",
@@ -430,7 +511,7 @@ var translations = {
     statGradLabel: "Graduation",
     whoTitle: "Who I Am",
     whoText1:
-      "I'm <strong>CHAU I MAN</strong>, an <strong>F5 student</strong> in the <strong>science class</strong> at <strong>St. Joseph Diocesan College (The Fifth School)</strong> in Macau, graduating in July 2027.",
+      "I'm <strong>CHAU I MAN</strong>, an <strong>F6 student</strong> in the <strong>science class</strong> at <strong>St. Joseph Diocesan College (The Fifth School)</strong> in Macau, graduating in July 2027.",
     passionTitle1: "Athlete & Future PE Teacher",
     passionDesc1:
       "I'm deeply passionate about sports — swimming has been a central part of my life for over 5 years, earning me <strong>30+ medals</strong> in competitive events. My dream is to become a <strong>Physical Education teacher</strong>, where I can inspire younger generations to discover the joy of movement, teamwork, and a healthy lifestyle.",
@@ -445,10 +526,10 @@ var translations = {
     tag4: "Future PE Teacher",
     tag5: "Science Student",
     tag6: "Video Editor",
-    tag7: "F5 Student",
+    tag7: "F6 Student",
     eduTitle: "Education",
     eduSchool: "St. Joseph Diocesan College",
-    eduMeta: "(The Fifth School) · Macau · F5 Science Class",
+    eduMeta: "(The Fifth School) · Macau · F6 Science Class",
     eduDate: "Expected: July 2027",
     eduClass: "Science Class",
     extraTitle: "Extracurriculars",
@@ -493,7 +574,7 @@ var translations = {
     lang2: "Mandarin",
     lang2Level: "Fluent",
     lang3: "English",
-    lang3Level: "Intermediate",
+    lang3Level: "IELTS 6.5 · B2",
     hobbyTitle: "Hobbies",
     hobby1: "Swimming",
     hobby2: "Table Tennis",
@@ -507,107 +588,135 @@ var translations = {
     certsTitle: "Certificates & Achievements",
     certsSub: "Click on any certificate to view details",
     certsSectionTitle: "My Certificates",
-    cert1Title: "7th Macao Vocational English Contest",
-    cert1Sub: "Student Group - Bronze Award",
+    cert1Title: "Swimming Referee",
+    cert1Sub: "2026 Swimming Officials Training Course",
     cert1Badge: "Verified",
-    cert1Date: "June 2026",
+    cert1Date: "December 2026",
     cert1Hint: "Click to view",
-    cert2Title: "Microsoft Excel",
-    cert2Sub: "Associate + Expert Certification",
+    cert2Title: "IELTS Academic",
+    cert2Sub: "Overall Band 6.5 · CEFR B2",
     cert2Badge: "Verified",
-    cert2Date: "2026",
+    cert2Date: "October 2026",
     cert2Hint: "Click to view",
-    cert3Title: "Youth Consular Protection Ambassador",
-    cert3Sub: "Training Pilot Programme",
+    cert3Title: "Macao Foundation Award",
+    cert3Sub: "Excellence in Physical Education · Senior 2",
     cert3Badge: "Verified",
-    cert3Date: "April 2026",
+    cert3Date: "July 2026",
     cert3Hint: "Click to view",
-    cert4Title: "FISO English Category 7",
-    cert4Sub: "Silver Award",
+    cert4Title: "7th Macao Vocational English Contest",
+    cert4Sub: "Student Group - Bronze Award",
     cert4Badge: "Verified",
-    cert4Date: "November 2025",
+    cert4Date: "June 2026",
     cert4Hint: "Click to view",
-    cert5Title: "Basic Life Support Provider",
-    cert5Sub: "BLS Certification",
+    cert5Title: "Microsoft Excel",
+    cert5Sub: "Associate + Expert Certification",
     cert5Badge: "Verified",
-    cert5Date: "July 2025",
+    cert5Date: "2026",
     cert5Hint: "Click to view",
-    cert6Title: "ICBA Coffee",
-    cert6Sub: "International Coffee & Beverage Association",
+    cert6Title: "Youth Consular Protection Ambassador",
+    cert6Sub: "Training Pilot Programme",
     cert6Badge: "Verified",
-    cert6Date: "January 2025",
+    cert6Date: "April 2026",
     cert6Hint: "Click to view",
-    cert7Title: "NCTE Level 4",
-    cert7Sub: "New Concept Tests of English",
+    cert7Title: "FISO English Category 7",
+    cert7Sub: "Silver Award",
     cert7Badge: "Verified",
-    cert7Date: "December 2024",
+    cert7Date: "November 2025",
     cert7Hint: "Click to view",
-    cert8Title: "Hangzhou Training Program",
-    cert8Sub: "Representing Macau",
+    cert8Title: "Macao Foundation Award",
+    cert8Sub: "Excellence in Physical Education · Senior 1",
     cert8Badge: "Verified",
-    cert8Date: "July 2024",
+    cert8Date: "July 2025",
     cert8Hint: "Click to view",
+    cert9Title: "Basic Life Support Provider",
+    cert9Sub: "BLS Certification",
+    cert9Badge: "Verified",
+    cert9Date: "July 2025",
+    cert9Hint: "Click to view",
+    cert10Title: "ICBA Coffee",
+    cert10Sub: "International Coffee & Beverage Association",
+    cert10Badge: "Verified",
+    cert10Date: "January 2025",
+    cert10Hint: "Click to view",
+    cert11Title: "NCTE Level 4",
+    cert11Sub: "New Concept Tests of English",
+    cert11Badge: "Verified",
+    cert11Date: "December 2024",
+    cert11Hint: "Click to view",
+    cert12Title: "Hangzhou Training Program",
+    cert12Sub: "Representing Macau",
+    cert12Badge: "Verified",
+    cert12Date: "July 2024",
+    cert12Hint: "Click to view",
     planTitle: "Planning Certificates",
     planSub: "Certificates I plan to achieve in the near future",
     planBadge1: "Planning",
-    plan1Title: "IELTS",
-    plan1Sub: "International English Language Testing System",
+    plan1Title: "Swimming Coach",
+    plan1Sub: "Swimming Coaching Certification",
     plan1Badge2: "Planned",
     plan1Date: "Target: 2026-2027",
     plan1Hint: "Click to view",
-    planBadge2: "Planning",
-    plan2Title: "Swimming Coach",
-    plan2Sub: "Swimming Coaching Certification",
-    plan2Badge2: "Planned",
-    plan2Date: "Target: 2026-2027",
-    plan2Hint: "Click to view",
-    planBadge3: "Planning",
-    plan3Title: "Swimming Referee",
-    plan3Sub: "Swimming Officiating & Referee Certification",
-    plan3Badge2: "Planned",
-    plan3Date: "Target: 2026-2027",
-    plan3Hint: "Click to view",
     timelineTitle: "My Journey Timeline",
-    tl1Date: "June 2026",
-    tl1Title: "7th Macao Vocational English Contest",
-    tl1Desc: "Student Group - Bronze Award.",
-    tl1Tag: "June 2026",
-    tl2Date: "June 2026",
-    tl2Title: "Microsoft Excel Expert",
+    tl1Date: "December 2026",
+    tl1Title: "Swimming Referee",
+    tl1Desc:
+      "Passed the written exam and practical training for the 2026 Swimming Officials Training Course.",
+    tl1Tag: "December 2026",
+    tl2Date: "October 2026",
+    tl2Title: "IELTS Academic",
     tl2Desc:
-      "MOS Excel Expert certification - Advanced spreadsheets, data analysis, and business intelligence.",
-    tl2Tag: "June 2026",
-    tl3Date: "April 2026",
-    tl3Title: "Youth Consular Protection Ambassador",
+      "Overall Band 6.5 (CEFR B2) — Listening 7.0, Reading 6.0, Writing 6.0, Speaking 6.5.",
+    tl2Tag: "October 2026",
+    tl3Date: "July 2026",
+    tl3Title: "Macao Foundation Award",
     tl3Desc:
+      "Excellence in Physical Education — Senior 2, 2025/2026 school year.",
+    tl3Tag: "July 2026",
+    tl4Date: "June 2026",
+    tl4Title: "7th Macao Vocational English Contest",
+    tl4Desc: "Student Group - Bronze Award.",
+    tl4Tag: "June 2026",
+    tl5Date: "June 2026",
+    tl5Title: "Microsoft Excel Expert",
+    tl5Desc:
+      "MOS Excel Expert certification - Advanced spreadsheets, data analysis, and business intelligence.",
+    tl5Tag: "June 2026",
+    tl6Date: "April 2026",
+    tl6Title: "Youth Consular Protection Ambassador",
+    tl6Desc:
       "Training Pilot Programme + Promotional material works won commendation awards.",
-    tl3Tag: "April 2026",
-    tl4Date: "January 2026",
-    tl4Title: "Microsoft Excel Associate",
-    tl4Desc:
+    tl6Tag: "April 2026",
+    tl7Date: "January 2026",
+    tl7Title: "Microsoft Excel Associate",
+    tl7Desc:
       "Certified in Microsoft Excel 2019 - Advanced spreadsheets, data analysis, and business tools.",
-    tl4Tag: "January 2026",
-    tl5Date: "November 2025",
-    tl5Title: "FISO English Category 7",
-    tl5Desc: "Silver Award in English competition.",
-    tl5Tag: "November 2025",
-    tl6Date: "July 2025",
-    tl6Title: "Basic Life Support Provider",
-    tl6Desc: "Certified in CPR, AED usage, and emergency response procedures.",
-    tl6Tag: "July 2025",
-    tl7Date: "January 2025",
-    tl7Title: "ICBA Coffee Certification",
-    tl7Desc: "International coffee and beverage service certification.",
-    tl7Tag: "January 2025",
-    tl8Date: "December 2024",
-    tl8Title: "NCTE Level 4",
-    tl8Desc: "New Concept Tests of English - Result: Good.",
-    tl8Tag: "December 2024",
-    tl9Date: "July 2024",
-    tl9Title: "Hangzhou Training Program",
+    tl7Tag: "January 2026",
+    tl8Date: "November 2025",
+    tl8Title: "FISO English Category 7",
+    tl8Desc: "Silver Award in English competition.",
+    tl8Tag: "November 2025",
+    tl9Date: "July 2025",
+    tl9Title: "Macao Foundation Award",
     tl9Desc:
+      "Excellence in Physical Education — Senior 1, 2024/2025 school year.",
+    tl9Tag: "July 2025",
+    tl10Date: "July 2025",
+    tl10Title: "Basic Life Support Provider",
+    tl10Desc: "Certified in CPR, AED usage, and emergency response procedures.",
+    tl10Tag: "July 2025",
+    tl11Date: "January 2025",
+    tl11Title: "ICBA Coffee Certification",
+    tl11Desc: "International coffee and beverage service certification.",
+    tl11Tag: "January 2025",
+    tl12Date: "December 2024",
+    tl12Title: "NCTE Level 4",
+    tl12Desc: "New Concept Tests of English - Result: Good.",
+    tl12Tag: "December 2024",
+    tl13Date: "July 2024",
+    tl13Title: "Hangzhou Training Program",
+    tl13Desc:
       "Represented Macau in Hangzhou for two weeks. Enhanced skills and social network.",
-    tl9Tag: "July 2024",
+    tl13Tag: "July 2024",
     medalsTitle: "My Medals",
     medal1Title: "🏊 Macau Age Group Swimming Competitions",
     medal1Desc:
@@ -685,7 +794,7 @@ var translations = {
     logoName: "周伊雯",
     heroBadge: "✦ 尋找機會",
     heroName: "周伊雯",
-    heroSubtitle: "F5學生 · 運動員 · 未來體育老師 · 影片剪輯師",
+    heroSubtitle: "F6學生 · 運動員 · 未來體育老師 · 影片剪輯師",
     heroDesc: '"從泳池到教室 — 透過體育、教育和創意啟發他人。"',
     statYears: "5+",
     statYearsLabel: "游泳年資",
@@ -695,7 +804,7 @@ var translations = {
     statGradLabel: "畢業年份",
     whoTitle: "關於我",
     whoText1:
-      "我是 <strong>周伊雯</strong>，一位就讀於 <strong>聖若瑟教區中學第五校</strong> <strong>F5理科班</strong> 的學生，將於2027年7月畢業。",
+      "我是 <strong>周伊雯</strong>，一位就讀於 <strong>聖若瑟教區中學第五校</strong> <strong>F6理科班</strong> 的學生，將於2027年7月畢業。",
     passionTitle1: "運動員 & 未來體育老師",
     passionDesc1:
       "我對運動充滿熱情 — 游泳已成為我生活的重要部分超過5年，在比賽中贏得 <strong>30多面獎牌</strong>。我的夢想是成為一名 <strong>體育老師</strong>，啟發年輕一代發現運動、團隊合作和健康生活方式的樂趣。",
@@ -710,10 +819,10 @@ var translations = {
     tag4: "未來體育老師",
     tag5: "理科班學生",
     tag6: "影片剪輯師",
-    tag7: "F5學生",
+    tag7: "F6學生",
     eduTitle: "教育",
     eduSchool: "聖若瑟教區中學第五校",
-    eduMeta: "· 澳門 · F5理科班",
+    eduMeta: "· 澳門 · F6理科班",
     eduDate: "預計畢業：2027年7月",
     eduClass: "理科班",
     extraTitle: "課外活動",
@@ -757,7 +866,7 @@ var translations = {
     lang2: "普通話",
     lang2Level: "流利",
     lang3: "英語",
-    lang3Level: "中等",
+    lang3Level: "IELTS 6.5 · B2",
     hobbyTitle: "興趣愛好",
     hobby1: "游泳",
     hobby2: "乒乓球",
@@ -771,103 +880,128 @@ var translations = {
     certsTitle: "證書與成就",
     certsSub: "點擊任何證書查看詳情",
     certsSectionTitle: "我的證書",
-    cert1Title: "第七屆澳門職業英語比賽",
-    cert1Sub: "學生組 - 銅獎",
+    cert1Title: "游泳裁判",
+    cert1Sub: "2026 年度游泳裁判員培訓班",
     cert1Badge: "已認證",
-    cert1Date: "2026年6月",
+    cert1Date: "2026年12月",
     cert1Hint: "點擊查看",
-    cert2Title: "Microsoft Excel",
-    cert2Sub: "助理 + 專家認證",
+    cert2Title: "IELTS 學術模式",
+    cert2Sub: "總分 6.5 · CEFR B2",
     cert2Badge: "已認證",
-    cert2Date: "2026年",
+    cert2Date: "2026年10月",
     cert2Hint: "點擊查看",
-    cert3Title: "青年領保宣傳大使培訓先導計劃",
-    cert3Sub: "培訓先導計劃",
+    cert3Title: "澳門基金會獎狀（體育成績優異）",
+    cert3Sub: "高中教育二年級",
     cert3Badge: "已認證",
-    cert3Date: "2026年4月",
+    cert3Date: "2026年7月",
     cert3Hint: "點擊查看",
-    cert4Title: "FISO 英語第七級",
-    cert4Sub: "銀獎",
+    cert4Title: "第七屆澳門職業英語比賽",
+    cert4Sub: "學生組 - 銅獎",
     cert4Badge: "已認證",
-    cert4Date: "2025年11月",
+    cert4Date: "2026年6月",
     cert4Hint: "點擊查看",
-    cert5Title: "基本生命支援提供者",
-    cert5Sub: "BLS 認證",
+    cert5Title: "Microsoft Excel",
+    cert5Sub: "助理 + 專家認證",
     cert5Badge: "已認證",
-    cert5Date: "2025年7月",
+    cert5Date: "2026年",
     cert5Hint: "點擊查看",
-    cert6Title: "ICBA 咖啡",
-    cert6Sub: "國際咖啡與飲料協會",
+    cert6Title: "青年領保宣傳大使培訓先導計劃",
+    cert6Sub: "培訓先導計劃",
     cert6Badge: "已認證",
-    cert6Date: "2025年1月",
+    cert6Date: "2026年4月",
     cert6Hint: "點擊查看",
-    cert7Title: "NCTE 第四級",
-    cert7Sub: "新概念英語測試",
+    cert7Title: "FISO 英語第七級",
+    cert7Sub: "銀獎",
     cert7Badge: "已認證",
-    cert7Date: "2024年12月",
+    cert7Date: "2025年11月",
     cert7Hint: "點擊查看",
-    cert8Title: "杭州培訓計劃",
-    cert8Sub: "代表澳門",
+    cert8Title: "澳門基金會獎狀（體育成績優異）",
+    cert8Sub: "高中教育一年級",
     cert8Badge: "已認證",
-    cert8Date: "2024年7月",
+    cert8Date: "2025年7月",
     cert8Hint: "點擊查看",
+    cert9Title: "基本生命支援提供者",
+    cert9Sub: "BLS 認證",
+    cert9Badge: "已認證",
+    cert9Date: "2025年7月",
+    cert9Hint: "點擊查看",
+    cert10Title: "ICBA 咖啡",
+    cert10Sub: "國際咖啡與飲料協會",
+    cert10Badge: "已認證",
+    cert10Date: "2025年1月",
+    cert10Hint: "點擊查看",
+    cert11Title: "NCTE 第四級",
+    cert11Sub: "新概念英語測試",
+    cert11Badge: "已認證",
+    cert11Date: "2024年12月",
+    cert11Hint: "點擊查看",
+    cert12Title: "杭州培訓計劃",
+    cert12Sub: "代表澳門",
+    cert12Badge: "已認證",
+    cert12Date: "2024年7月",
+    cert12Hint: "點擊查看",
     planTitle: "計劃考取的證書",
     planSub: "我計劃在不久的將來考取的證書",
     planBadge1: "計劃中",
-    plan1Title: "IELTS",
-    plan1Sub: "國際英語語言測試系統",
+    plan1Title: "游泳教練",
+    plan1Sub: "游泳教練認證",
     plan1Badge2: "計劃中",
     plan1Date: "目標：2026-2027年",
     plan1Hint: "點擊查看",
-    planBadge2: "計劃中",
-    plan2Title: "游泳教練",
-    plan2Sub: "游泳教練認證",
-    plan2Badge2: "計劃中",
-    plan2Date: "目標：2026-2027年",
-    plan2Hint: "點擊查看",
-    planBadge3: "計劃中",
-    plan3Title: "游泳裁判",
-    plan3Sub: "游泳裁判與賽事官員認證",
-    plan3Badge2: "計劃中",
-    plan3Date: "目標：2026-2027年",
-    plan3Hint: "點擊查看",
     timelineTitle: "我的成長歷程",
-    tl1Date: "2026年6月",
-    tl1Title: "第七屆澳門職業英語比賽",
-    tl1Desc: "學生組 - 銅獎",
-    tl1Tag: "2026年6月",
-    tl2Date: "2026年6月",
-    tl2Title: "Microsoft Excel 專家",
-    tl2Desc: "MOS Excel 專家認證 - 進階試算表、數據分析與商業智能",
-    tl2Tag: "2026年6月",
-    tl3Date: "2026年4月",
-    tl3Title: "青年領保宣傳大使培訓先導計劃",
-    tl3Desc: "青年領保宣傳大使培訓先導計劃 + 宣傳材料作品獲嘉許獎",
-    tl3Tag: "2026年4月",
-    tl4Date: "2026年1月",
-    tl4Title: "Microsoft Excel 助理",
-    tl4Desc: "Microsoft Excel 2019 認證 - 進階試算表、數據分析與商業工具",
-    tl4Tag: "2026年1月",
-    tl5Date: "2025年11月",
-    tl5Title: "FISO 英語第七級",
-    tl5Desc: "英語比賽銀獎",
-    tl5Tag: "2025年11月",
-    tl6Date: "2025年7月",
-    tl6Title: "基本生命支援提供者",
-    tl6Desc: "CPR、AED 使用及緊急應變程序認證",
-    tl6Tag: "2025年7月",
-    tl7Date: "2025年1月",
-    tl7Title: "ICBA 咖啡認證",
-    tl7Desc: "國際咖啡與飲料服務認證",
-    tl7Tag: "2025年1月",
-    tl8Date: "2024年12月",
-    tl8Title: "NCTE 第四級",
-    tl8Desc: "新概念英語測試 - 成績：良好",
-    tl8Tag: "2024年12月",
-    tl9Date: "2024年7月",
-    tl9Title: "杭州培訓計劃",
-    tl9Desc: "代表澳門前往杭州兩週。提升技能和拓展社交網絡",
-    tl9Tag: "2024年7月",
+    tl1Date: "2026年12月",
+    tl1Title: "游泳裁判",
+    tl1Desc: "通過2026年度游泳裁判員培訓班的筆試及泳賽實習。",
+    tl1Tag: "2026年12月",
+    tl2Date: "2026年10月",
+    tl2Title: "IELTS 學術模式",
+    tl2Desc:
+      "總分 6.5（CEFR B2）— 聽力 7.0、閱讀 6.0、寫作 6.0、會話 6.5。",
+    tl2Tag: "2026年10月",
+    tl3Date: "2026年7月",
+    tl3Title: "澳門基金會獎狀（體育成績優異）",
+    tl3Desc: "2025/2026學年高中教育二年級，體育成績優異。",
+    tl3Tag: "2026年7月",
+    tl4Date: "2026年6月",
+    tl4Title: "第七屆澳門職業英語比賽",
+    tl4Desc: "學生組 - 銅獎",
+    tl4Tag: "2026年6月",
+    tl5Date: "2026年6月",
+    tl5Title: "Microsoft Excel 專家",
+    tl5Desc: "MOS Excel 專家認證 - 進階試算表、數據分析與商業智能",
+    tl5Tag: "2026年6月",
+    tl6Date: "2026年4月",
+    tl6Title: "青年領保宣傳大使培訓先導計劃",
+    tl6Desc: "青年領保宣傳大使培訓先導計劃 + 宣傳材料作品獲嘉許獎",
+    tl6Tag: "2026年4月",
+    tl7Date: "2026年1月",
+    tl7Title: "Microsoft Excel 助理",
+    tl7Desc: "Microsoft Excel 2019 認證 - 進階試算表、數據分析與商業工具",
+    tl7Tag: "2026年1月",
+    tl8Date: "2025年11月",
+    tl8Title: "FISO 英語第七級",
+    tl8Desc: "英語比賽銀獎",
+    tl8Tag: "2025年11月",
+    tl9Date: "2025年7月",
+    tl9Title: "澳門基金會獎狀（體育成績優異）",
+    tl9Desc: "2024/2025學年高中教育一年級，體育成績優異。",
+    tl9Tag: "2025年7月",
+    tl10Date: "2025年7月",
+    tl10Title: "基本生命支援提供者",
+    tl10Desc: "CPR、AED 使用及緊急應變程序認證",
+    tl10Tag: "2025年7月",
+    tl11Date: "2025年1月",
+    tl11Title: "ICBA 咖啡認證",
+    tl11Desc: "國際咖啡與飲料服務認證",
+    tl11Tag: "2025年1月",
+    tl12Date: "2024年12月",
+    tl12Title: "NCTE 第四級",
+    tl12Desc: "新概念英語測試 - 成績：良好",
+    tl12Tag: "2024年12月",
+    tl13Date: "2024年7月",
+    tl13Title: "杭州培訓計劃",
+    tl13Desc: "代表澳門前往杭州兩週。提升技能和拓展社交網絡",
+    tl13Tag: "2024年7月",
     medalsTitle: "我的獎牌",
     medal1Title: "🏊 澳門分齡游泳比賽",
     medal1Desc: "🏅 <strong>24面獎牌</strong> · 4金 · 15銀 · 5銅 (2019-2026)",
@@ -947,6 +1081,12 @@ function toggleLanguage() {
 function applyTranslations(lang) {
   var t = translations[lang];
   if (!t) return;
+
+  document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+  document.title =
+    lang === "zh"
+      ? "周伊雯 · 學生運動員及影片剪輯師"
+      : "Annabella Chau · Student Athlete & Video Editor";
 
   document.querySelector(".nav-about").textContent = t.navAbout;
   document.querySelector(".nav-certs").textContent = t.navCerts;
@@ -1047,46 +1187,14 @@ function applyTranslations(lang) {
   document.getElementById("certsSub").textContent = t.certsSub;
   document.getElementById("certsSectionTitle").textContent =
     t.certsSectionTitle;
-  document.getElementById("cert1Title").textContent = t.cert1Title;
-  document.getElementById("cert1Sub").textContent = t.cert1Sub;
-  document.getElementById("cert1Badge").textContent = t.cert1Badge;
-  document.getElementById("cert1Date").textContent = t.cert1Date;
-  document.getElementById("cert1Hint").textContent = t.cert1Hint;
-  document.getElementById("cert2Title").textContent = t.cert2Title;
-  document.getElementById("cert2Sub").textContent = t.cert2Sub;
-  document.getElementById("cert2Badge").textContent = t.cert2Badge;
-  document.getElementById("cert2Date").textContent = t.cert2Date;
-  document.getElementById("cert2Hint").textContent = t.cert2Hint;
-  document.getElementById("cert3Title").textContent = t.cert3Title;
-  document.getElementById("cert3Sub").textContent = t.cert3Sub;
-  document.getElementById("cert3Badge").textContent = t.cert3Badge;
-  document.getElementById("cert3Date").textContent = t.cert3Date;
-  document.getElementById("cert3Hint").textContent = t.cert3Hint;
-  document.getElementById("cert4Title").textContent = t.cert4Title;
-  document.getElementById("cert4Sub").textContent = t.cert4Sub;
-  document.getElementById("cert4Badge").textContent = t.cert4Badge;
-  document.getElementById("cert4Date").textContent = t.cert4Date;
-  document.getElementById("cert4Hint").textContent = t.cert4Hint;
-  document.getElementById("cert5Title").textContent = t.cert5Title;
-  document.getElementById("cert5Sub").textContent = t.cert5Sub;
-  document.getElementById("cert5Badge").textContent = t.cert5Badge;
-  document.getElementById("cert5Date").textContent = t.cert5Date;
-  document.getElementById("cert5Hint").textContent = t.cert5Hint;
-  document.getElementById("cert6Title").textContent = t.cert6Title;
-  document.getElementById("cert6Sub").textContent = t.cert6Sub;
-  document.getElementById("cert6Badge").textContent = t.cert6Badge;
-  document.getElementById("cert6Date").textContent = t.cert6Date;
-  document.getElementById("cert6Hint").textContent = t.cert6Hint;
-  document.getElementById("cert7Title").textContent = t.cert7Title;
-  document.getElementById("cert7Sub").textContent = t.cert7Sub;
-  document.getElementById("cert7Badge").textContent = t.cert7Badge;
-  document.getElementById("cert7Date").textContent = t.cert7Date;
-  document.getElementById("cert7Hint").textContent = t.cert7Hint;
-  document.getElementById("cert8Title").textContent = t.cert8Title;
-  document.getElementById("cert8Sub").textContent = t.cert8Sub;
-  document.getElementById("cert8Badge").textContent = t.cert8Badge;
-  document.getElementById("cert8Date").textContent = t.cert8Date;
-  document.getElementById("cert8Hint").textContent = t.cert8Hint;
+  for (var certIndex = 1; certIndex <= 12; certIndex++) {
+    var certKey = "cert" + certIndex;
+    document.getElementById(certKey + "Title").textContent = t[certKey + "Title"];
+    document.getElementById(certKey + "Sub").textContent = t[certKey + "Sub"];
+    document.getElementById(certKey + "Badge").textContent = t[certKey + "Badge"];
+    document.getElementById(certKey + "Date").textContent = t[certKey + "Date"];
+    document.getElementById(certKey + "Hint").textContent = t[certKey + "Hint"];
+  }
   document.getElementById("planTitle").textContent = t.planTitle;
   document.getElementById("planSub").textContent = t.planSub;
   document.getElementById("planBadge1").textContent = t.planBadge1;
@@ -1095,55 +1203,14 @@ function applyTranslations(lang) {
   document.getElementById("plan1Badge2").textContent = t.plan1Badge2;
   document.getElementById("plan1Date").textContent = t.plan1Date;
   document.getElementById("plan1Hint").textContent = t.plan1Hint;
-  document.getElementById("planBadge2").textContent = t.planBadge2;
-  document.getElementById("plan2Title").textContent = t.plan2Title;
-  document.getElementById("plan2Sub").textContent = t.plan2Sub;
-  document.getElementById("plan2Badge2").textContent = t.plan2Badge2;
-  document.getElementById("plan2Date").textContent = t.plan2Date;
-  document.getElementById("plan2Hint").textContent = t.plan2Hint;
-  document.getElementById("planBadge3").textContent = t.planBadge3;
-  document.getElementById("plan3Title").textContent = t.plan3Title;
-  document.getElementById("plan3Sub").textContent = t.plan3Sub;
-  document.getElementById("plan3Badge2").textContent = t.plan3Badge2;
-  document.getElementById("plan3Date").textContent = t.plan3Date;
-  document.getElementById("plan3Hint").textContent = t.plan3Hint;
   document.getElementById("timelineTitle").textContent = t.timelineTitle;
-  document.getElementById("tl1Date").textContent = t.tl1Date;
-  document.getElementById("tl1Title").textContent = t.tl1Title;
-  document.getElementById("tl1Desc").textContent = t.tl1Desc;
-  document.getElementById("tl1Tag").textContent = t.tl1Tag;
-  document.getElementById("tl2Date").textContent = t.tl2Date;
-  document.getElementById("tl2Title").textContent = t.tl2Title;
-  document.getElementById("tl2Desc").textContent = t.tl2Desc;
-  document.getElementById("tl2Tag").textContent = t.tl2Tag;
-  document.getElementById("tl3Date").textContent = t.tl3Date;
-  document.getElementById("tl3Title").textContent = t.tl3Title;
-  document.getElementById("tl3Desc").textContent = t.tl3Desc;
-  document.getElementById("tl3Tag").textContent = t.tl3Tag;
-  document.getElementById("tl4Date").textContent = t.tl4Date;
-  document.getElementById("tl4Title").textContent = t.tl4Title;
-  document.getElementById("tl4Desc").textContent = t.tl4Desc;
-  document.getElementById("tl4Tag").textContent = t.tl4Tag;
-  document.getElementById("tl5Date").textContent = t.tl5Date;
-  document.getElementById("tl5Title").textContent = t.tl5Title;
-  document.getElementById("tl5Desc").textContent = t.tl5Desc;
-  document.getElementById("tl5Tag").textContent = t.tl5Tag;
-  document.getElementById("tl6Date").textContent = t.tl6Date;
-  document.getElementById("tl6Title").textContent = t.tl6Title;
-  document.getElementById("tl6Desc").textContent = t.tl6Desc;
-  document.getElementById("tl6Tag").textContent = t.tl6Tag;
-  document.getElementById("tl7Date").textContent = t.tl7Date;
-  document.getElementById("tl7Title").textContent = t.tl7Title;
-  document.getElementById("tl7Desc").textContent = t.tl7Desc;
-  document.getElementById("tl7Tag").textContent = t.tl7Tag;
-  document.getElementById("tl8Date").textContent = t.tl8Date;
-  document.getElementById("tl8Title").textContent = t.tl8Title;
-  document.getElementById("tl8Desc").textContent = t.tl8Desc;
-  document.getElementById("tl8Tag").textContent = t.tl8Tag;
-  document.getElementById("tl9Date").textContent = t.tl9Date;
-  document.getElementById("tl9Title").textContent = t.tl9Title;
-  document.getElementById("tl9Desc").textContent = t.tl9Desc;
-  document.getElementById("tl9Tag").textContent = t.tl9Tag;
+  for (var timelineIndex = 1; timelineIndex <= 13; timelineIndex++) {
+    var timelineKey = "tl" + timelineIndex;
+    document.getElementById(timelineKey + "Date").textContent = t[timelineKey + "Date"];
+    document.getElementById(timelineKey + "Title").textContent = t[timelineKey + "Title"];
+    document.getElementById(timelineKey + "Desc").textContent = t[timelineKey + "Desc"];
+    document.getElementById(timelineKey + "Tag").textContent = t[timelineKey + "Tag"];
+  }
   document.getElementById("medalsTitle").textContent = t.medalsTitle;
   document.getElementById("medal1Title").textContent = t.medal1Title;
   document.getElementById("medal1Desc").innerHTML = t.medal1Desc;
@@ -1168,7 +1235,6 @@ function applyTranslations(lang) {
   document.getElementById("work3Title").textContent = t.work3Title;
   document.getElementById("work3Desc").textContent = t.work3Desc;
   document.getElementById("work3Tag1").textContent = t.work3Tag1;
-  document.getElementById("work3Tag2").textContent = t.work3Tag2;
   document.getElementById("work3Tag3").textContent = t.work3Tag3;
   document.getElementById("work3Btn").textContent = t.work3Btn;
   document.getElementById("work4Title").textContent = t.work4Title;
